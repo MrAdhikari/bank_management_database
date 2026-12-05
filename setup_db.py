@@ -24,12 +24,6 @@ def create_tables():
 
         print("Database tables created successfully!")
 
-        for statement in statements:
-            if statement.strip():
-                cursor.execute(statement)
-
-        print("All database tables created successfully!")
-
     except Exception as error:
         print("Error:", error)
 
