@@ -116,3 +116,75 @@ def create_account():
 
         if connection and connection.is_connected():
             connection.close()
+
+def delete_account():
+    connection = None
+    cursor = None
+
+    try:
+        account_no = int(input("Enter Account Number: "))
+
+        # Connect to MySQL
+        connection = get_connection()
+        cursor = connection.cursor()
+
+        # Check whether customer exists
+        account_query = """
+        SELECT account_no
+        FROM Accounts
+        WHERE account_no = %s
+        """
+
+        cursor.execute(account_query, (account_no,))
+        account_exist = cursor.fetchone()
+
+        if account_exist is None:
+            print("Account doesn't Exist")
+            return
+
+        # Delete the related transactions from BankTransactions
+        delete_query_01 = """
+        DELETE FROM BankTransactions
+        WHERE account_no = %s
+        """
+        cursor.execute(delete_query_01, (account_no,))
+
+
+        # Delete the customer associated with the account
+        customer_query_01 = """
+        SELECT customer_id
+        FROM Accounts
+        WHERE account_no = %s
+        """
+        cursor.execute(customer_query_01, (account_no,))
+        customer_id_temp = cursor.fetchone()[0]
+
+
+        # Delete the bank account
+        delete_query_02 = """
+        DELETE FROM Accounts
+        WHERE account_no = %s
+        """
+        cursor.execute(delete_query_02, (account_no,))
+
+        # Delete the customer associated with the c_id
+        customer_query_02 = """
+        DELETE FROM Customers
+        WHERE customer_id = %s
+        """
+        cursor.execute(customer_query_02, (customer_id_temp,))
+        print(f"The customer_id is: {customer_id_temp}")
+
+
+        connection.commit()
+        print("\nBank account deleted successfully!")
+
+    except (ValueError, InvalidOperation):
+        print("Invalid input. Please enter valid numeric values.")
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()

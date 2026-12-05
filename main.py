@@ -1,6 +1,6 @@
 
 from operations.customers import register_customer
-from operations.accounts import create_account
+from operations.accounts import create_account, delete_account
 from operations.transactions import deposit_money, withdraw_money
 from operations.inquiries import check_balance, transaction_history
 
@@ -16,10 +16,11 @@ def main():
         print("4. Withdraw Money")
         print("5. Check Account Balance")
         print("6. View Transaction History")
-        print("7. Exit")
+        print("7. Delete Bank Account")
+        print("8. Exit")
         print("=" * 42)
 
-        choice = input("Enter your choice (1-7): ").strip()
+        choice = input("Enter your choice (1-8): ").strip()
 
         if choice == "1":
             register_customer()
@@ -40,14 +41,17 @@ def main():
             transaction_history()
 
         elif choice == "7":
+            delete_account()
+
+        elif choice == "8":
             print("\nThank you for using the Bank Management System.")
             print("Goodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please select a number from 1 to 7.")
+            print("\nInvalid choice. Please select a number from 1 to 8.")
 
-        if choice in {"1", "2", "3", "4", "5", "6"}:
+        if choice in {"1", "2", "3", "4", "5", "6", "7"}:
             input("\nPress Enter to return to the main menu...")
 
 
